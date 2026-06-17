@@ -6,6 +6,8 @@ RUN apt-get update && apt-get install -y xmlstarlet && apt-get clean
 
 WORKDIR /opt/barotrauma
 
+# fix missing configuration
+RUN steamcmd +login anonymous +quit
 RUN steamcmd +force_install_dir "/opt/barotrauma" +login anonymous +app_update 1026340 validate +quit
 
 RUN mkdir -p '/root/.local/share/Daedalic Entertainment GmbH/Barotrauma'
